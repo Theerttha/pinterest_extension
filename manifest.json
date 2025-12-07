@@ -1,0 +1,26 @@
+{
+    "name":"reminder",
+    "version":"1.0",
+    "description":"A simple reminder extension",
+    "manifest_version":3,
+    "permissions": ["tabs","activeTab", "scripting","storage"],
+    "action":{
+        "default_popup":"index.html"
+    },
+
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+Y"
+            },
+            "description": "Open extension popup"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*.pinterest.com/*"],
+            "js": ["content.js"],
+            "run_at": "document_end"
+        }
+    ]
+}
